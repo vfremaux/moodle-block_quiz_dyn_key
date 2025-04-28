@@ -26,6 +26,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/quiz/lib.php');
+require_once($CFG->dirroot . '/blocks/quiz_dyn_key/compatlib.php');
+
+use \block_quiz_dyn_key\compat;
 
 /**
  * Block quiz_results class definition.
@@ -197,7 +200,7 @@ class block_quiz_dyn_key extends block_base {
 
                 // Notify users.
                 if (!empty($instance->config->notifychanges)) {
-                    $fields = 'u.id,'.get_all_user_name_fields(true, 'u');
+                    $fields = 'u.id,'.compat::user_fields('u');
                     $blockcontext = context_block::instance($instance->instance->id);
                     $notifyusers = get_users_by_capability($blockcontext, 'block/quiz_dyn_key:getcode', $fields);
                     foreach ($notifyusers as $u) {
