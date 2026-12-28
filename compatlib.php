@@ -17,7 +17,12 @@
 /**
  * Centralizes all version dependant code.
  */
+
 namespace block_quiz_dyn_key;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 class compat {
 

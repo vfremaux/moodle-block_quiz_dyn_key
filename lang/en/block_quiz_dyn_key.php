@@ -23,6 +23,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['quiz_dyn_key:addinstance'] = 'Add a new Quiz Dynamic Key block';
 $string['quiz_dyn_key:getcode'] = 'Can see the current code';
 $string['quiz_dyn_key:changecode'] = 'Can change interactively the current code';
