@@ -17,7 +17,7 @@
 /**
  * Strings for component 'block_quiz_results', language 'en', branch 'MOODLE_20_STABLE'
  *
- * @package    block
+ * @package    block_quiz_dyn_key
  * @subpackage quiz_dyn_key
  * @copyright  1999 onwards Martin Dougiamas  {@link http://moodle.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,38 +27,18 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['quiz_dyn_key:addinstance'] = 'Peut ajouter un bloc de rotation des clef d\'accès au test';
-$string['quiz_dyn_key:getcode'] = 'Peut afficher le code d\'accès';
-$string['quiz_dyn_key:changecode'] = 'Peut changer interactivement le code en cours';
-
-// Privacy.
-$string['privacy:metadata'] = 'Le bloc Rotation des Clefs de Quiz ne détient directement aucune donnée relative aux utilisateurs.';
-
 $string['config_cronenable'] = 'Activer la rotation des codes d\'accès';
-$string['config_notifychanges'] = 'Notifier les codes d\'accès lors du changement';
 $string['config_keychangedays'] = 'Jours de rotation';
 $string['config_keychangehour'] = 'Heure de rotation';
 $string['config_keychangemins'] = 'Minutes de rotation';
-$string['config_passuppers'] = 'Majuscules';
+$string['config_notifychanges'] = 'Notifier les codes d\'accès lors du changement';
+$string['config_passlength'] = 'Longueur de la clef';
 $string['config_passlowers'] = 'Minuscules';
 $string['config_passnumeric'] = 'Nombres';
-$string['keychange'] = 'Changement de clef d\'accès au test';
-$string['regeneratenow'] = 'Changer la clef maintenant !';
-$string['error_emptyquizrecord'] = 'Ce test n\'existe pas';
+$string['config_passuppers'] = 'Majuscules';
 $string['error_emptyquizid'] = 'Ce bloc n\'a pas encore été configuré';
-$string['pluginname'] = 'Rotation des clefs d\'accès au test';
-$string['quizcurrentcode'] = 'Clef actuelle du test<br/><b>{$a->quizname}</b><br/><div class="quiz-code">{$a->password}</div>';
-$string['config_passlength'] = 'Longueur de la clef';
-
-$string['notifymail'] = '
-Bonjour {$a->firstname} {$a->lastname},
-
-Le code d\'accès au test {$a->quizname} dans
-le cours {$a->coursename} a changé.
-
-Le code d\'accès est désormais {$a->quizpassword} jusqu\'au prochain changement.
-';
-
+$string['error_emptyquizrecord'] = 'Ce test n\'existe pas';
+$string['keychange'] = 'Changement de clef d\'accès au test';
 $string['notifyhtmlmail'] = '
 <p>Bonjour {$a->firstname} {$a->lastname},</p>
 
@@ -67,3 +47,18 @@ cours {$a->coursename} a changé.</p>
 
 <b>Le nouveau code est désormais <b>{$a->quizpassword}</b> jusqu\'au prochain changement.</p>
 ';
+$string['notifymail'] = '
+Bonjour {$a->firstname} {$a->lastname},
+
+Le code d\'accès au test {$a->quizname} dans
+le cours {$a->coursename} a changé.
+
+Le code d\'accès est désormais {$a->quizpassword} jusqu\'au prochain changement.
+';
+$string['pluginname'] = 'Rotation des clefs d\'accès au test';
+$string['privacy:metadata'] = 'Le bloc Rotation des Clefs de Quiz ne détient directement aucune donnée relative aux utilisateurs.';
+$string['quiz_dyn_key:addinstance'] = 'Peut ajouter un bloc de rotation des clef d\'accès au test';
+$string['quiz_dyn_key:changecode'] = 'Peut changer interactivement le code en cours';
+$string['quiz_dyn_key:getcode'] = 'Peut afficher le code d\'accès';
+$string['quizcurrentcode'] = 'Clef actuelle du test<br/><b>{$a->quizname}</b><br/><div class="quiz-code">{$a->password}</div>';
+$string['regeneratenow'] = 'Changer la clef maintenant !';

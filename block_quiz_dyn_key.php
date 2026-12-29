@@ -18,7 +18,6 @@
  * Classes to enforce the various access rules that can apply to a quiz.
  *
  * @package    block_quiz_dyn_key
- * @category   blocks
  * @copyright  2015 Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,25 +27,34 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
-require_once($CFG->dirroot . '/mod/quiz/lib.php');
-require_once($CFG->dirroot . '/blocks/quiz_dyn_key/compatlib.php');
+require_once($CFG->dirroot.'/mod/quiz/lib.php');
+require_once($CFG->dirroot.'/blocks/quiz_dyn_key/compatlib.php');
 
-use \block_quiz_dyn_key\compat;
+use block_quiz_dyn_key\compat;
 
 /**
  * Block quiz_results class definition.
  *
  * This block can be added to a course page or a quiz page to display of list of
  * the best/worst students/groups in a particular quiz.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class block_quiz_dyn_key extends block_base {
+    /**
+     * Standard initialization.
+     */
     public function init() {
         $this->title = get_string('pluginname', 'block_quiz_dyn_key');
     }
 
+    /**
+     * Where the block can be added.
+     * @return array
+     */
     public function applicable_formats() {
-        return array('course' => true, 'mod-quiz' => true);
+        return ['course' => true, 'mod-quiz' => true];
     }
 
     /**
@@ -74,6 +82,12 @@ class block_quiz_dyn_key extends block_base {
         return $cm->instance;
     }
 
+    /**
+     * Instance config save.
+     * @param object $data
+     * @param mixed $nolongerused
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function instance_config_save($data, $nolongerused = false) {
         if (empty($data->quizid)) {
             $data->quizid = $this->get_owning_quiz();
@@ -81,6 +95,12 @@ class block_quiz_dyn_key extends block_base {
         parent::instance_config_save($data);
     }
 
+    /**
+     * Block content.
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     public function get_content() {
         global $DB, $COURSE;
 
@@ -104,7 +124,7 @@ class block_quiz_dyn_key extends block_base {
 
         if (!empty($this->config->quizid)) {
             $quizid = $this->config->quizid;
-            $quiz = $DB->get_record('quiz', array('id' => $quizid));
+            $quiz = $DB->get_record('quiz', ['id' => $quizid]);
 
             if (has_capability('block/quiz_dyn_key:changecode', $context)) {
                 $regen = optional_param('quizkeyregen', false, PARAM_BOOL);
@@ -112,7 +132,7 @@ class block_quiz_dyn_key extends block_base {
                     $quiz->password = $this->generate_password();
                     $DB->set_field('quiz', 'password', $quiz->password);
                 }
-                $regenurl = new moodle_url('/course/view.php', array('id' => $COURSE->id, 'quizkeyregen' => 1));
+                $regenurl = new moodle_url('/course/view.php', ['id' => $COURSE->id, 'quizkeyregen' => 1]);
                 $this->content->footer = '<a href="'.$regenurl.'">'.get_string('regeneratenow', 'block_quiz_dyn_key').'</a>';
             }
 
@@ -144,13 +164,15 @@ class block_quiz_dyn_key extends block_base {
 
     /**
      * Cron process will change regularily the access code depending on settings
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
      */
     public function cron() {
         global $SITE, $DB;
 
         $debug = optional_param('forcequizdynkeydebug', false, PARAM_BOOL);
 
-        if ($allquizdynkeys = $DB->get_records('block_instances', array('blockname' => 'quiz_dyn_key'))) {
+        if ($allquizdynkeys = $DB->get_records('block_instances', ['blockname' => 'quiz_dyn_key'])) {
             foreach ($allquizdynkeys as $qdk) {
 
                 $instance = block_instance('quiz_dyn_key', $qdk);
@@ -196,9 +218,9 @@ class block_quiz_dyn_key extends block_base {
 
                 // Now it could be a good day, is this the good time.
 
-                $quiz = $DB->get_record('quiz', array('id' => $instance->config->quizid));
+                $quiz = $DB->get_record('quiz', ['id' => $instance->config->quizid]);
                 $quiz->password = $instance->generate_password();
-                $DB->set_field('quiz', 'password', $quiz->password, array('id' => $instance->config->quizid));
+                $DB->set_field('quiz', 'password', $quiz->password, ['id' => $instance->config->quizid]);
 
                 $adminuser = get_admin();
 
@@ -209,7 +231,7 @@ class block_quiz_dyn_key extends block_base {
                     $notifyusers = get_users_by_capability($blockcontext, 'block/quiz_dyn_key:getcode', $fields);
                     foreach ($notifyusers as $u) {
                         $u->password = $quiz->password;
-                        $user = $DB->get_record('user', array('id' => $u->id));
+                        $user = $DB->get_record('user', ['id' => $u->id]);
                         $mailtitle = get_string('keychange', 'block_quiz_dyn_key');
                         $email = get_string('notifymail', 'block_quiz_dyn_key', $u);
                         $emailhtml = get_string('notifyhtmlmail', 'block_quiz_dyn_key', $u);
@@ -228,11 +250,17 @@ class block_quiz_dyn_key extends block_base {
      * @return a password string
      */
     public function generate_password() {
-        $set1 = array('1', '2', '3', '4', '5', '6', '7', '8', '9', '0');
-        $set2 = array('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z');
-        $set3 = array('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z');
+        $set1 = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+        $set2 = [
+            'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+            'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+        ];
+        $set3 = [
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+            'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+        ];
 
-        $passet = array();
+        $passet = [];
         if ($this->config->passlowers || !isset($this->config->passlowers)) {
             $passet += $set2;
         }
@@ -259,6 +287,10 @@ class block_quiz_dyn_key extends block_base {
         return $pass;
     }
 
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
     public function instance_allow_multiple() {
         return true;
     }

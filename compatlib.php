@@ -16,6 +16,9 @@
 
 /**
  * Centralizes all version dependant code.
+ * @package block_quiz_dyn_key
+ * @copyright  2015 Valery Fremaux (valery.fremaux@gmail.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace block_quiz_dyn_key;
@@ -24,8 +27,16 @@ namespace block_quiz_dyn_key;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Compat class.
+ */
 class compat {
 
+    /**
+     * User fields.
+     * @param mixed $prefix
+     * @return mixed
+     */
     public static function user_fields($prefix = 'u') {
 
         global $CFG;

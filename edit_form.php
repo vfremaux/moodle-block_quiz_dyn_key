@@ -18,7 +18,6 @@
  * Defines the form for editing Quiz dynamic keying block instances.
  *
  * @package     block_quiz_dyn_key
- * @category    blocks
  * @copyright   2015 Valery Fremaux (valery.fremaux@gmail.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,6 +34,10 @@
  */
 class block_quiz_dyn_key_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     */
     protected function specific_definition($mform) {
         global $DB;
 
@@ -42,7 +45,7 @@ class block_quiz_dyn_key_edit_form extends block_edit_form {
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
 
         if (!$this->block->get_owning_quiz()) {
-            $quizzes = $DB->get_records_menu('quiz', array('course' => $this->page->course->id), '', 'id, name');
+            $quizzes = $DB->get_records_menu('quiz', ['course' => $this->page->course->id], '', 'id, name');
             if (empty($quizzes)) {
                 $label = get_string('config_select_quiz', 'block_quiz_dyn_key');
                 $desc = get_string('config_no_quizzes_in_course');
@@ -78,7 +81,7 @@ class block_quiz_dyn_key_edit_form extends block_edit_form {
         $mform->setType('config_keychangemins', PARAM_INT);
 
         $label = get_string('config_passlength', 'block_quiz_dyn_key');
-        $mform->addElement('text', 'config_passlength', $label, array('size' => 2));
+        $mform->addElement('text', 'config_passlength', $label, ['size' => 2]);
         $mform->setDefault('config_passlength', 8);
         $mform->setType('config_passlength', PARAM_INT);
 

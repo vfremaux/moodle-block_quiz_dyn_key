@@ -17,7 +17,7 @@
 /**
  * Strings for component 'block_quiz_results', language 'en', branch 'MOODLE_20_STABLE'
  *
- * @package    block
+ * @package    block_quiz_dyn_key
  * @subpackage quiz_dyn_key
  * @copyright  1999 onwards Martin Dougiamas  {@link http://moodle.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,38 +27,15 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['quiz_dyn_key:addinstance'] = 'Add a new Quiz Dynamic Key block';
-$string['quiz_dyn_key:getcode'] = 'Can see the current code';
-$string['quiz_dyn_key:changecode'] = 'Can change interactively the current code';
-
-// Privacy.
-$string['privacy:metadata'] = 'The Quiz Dyn Key block does not directly store any personal data about any user.';
-
 $string['config_cronenable'] = 'Enable cron key change';
-$string['config_notifychanges'] = 'Notify key changes';
 $string['config_keychangedays'] = 'Key rotation days';
 $string['config_keychangehour'] = 'Key rotation hour';
 $string['config_keychangemins'] = 'Key rotation minutes';
+$string['config_notifychanges'] = 'Notify key changes';
 $string['config_passlength'] = 'Pass code length';
-$string['config_passuppers'] = 'Uppercases';
 $string['config_passlowers'] = 'Lowercases';
 $string['config_passnumeric'] = 'Numerics';
-$string['keychange'] = 'Test password change';
-$string['regeneratenow'] = 'Change code now!';
-$string['pluginname'] = 'Quiz Dynamic Key';
-$string['error_emptyquizrecord'] = 'This quiz does not exist';
-$string['error_emptyquizid'] = 'This block has not yet been configured.';
-$string['quizcurrentcode'] = 'Current for quiz:<br/><b>{$a->quizname}</b><br/><div class="quiz-code">{$a->password}</div>';
-
-$string['confignotifymail'] = '
-Dear {$a->firstname} {$a->lastname},
-
-The access password to the quiz {$a->quizname} in
-course {$a->coursename} has changed.
-
-the code is now {$a->quizpassword} until next change notification.
-';
-
+$string['config_passuppers'] = 'Uppercases';
 $string['confignotifyhtmlmail'] = '
 <p>Dear {$a->firstname} {$a->lastname},</p>
 
@@ -67,3 +44,21 @@ course {$a->coursename} has changed. </p>
 
 <b>the code is now <b>{$a->quizpassword}</b> until next change notification.</p>
 ';
+$string['confignotifymail'] = '
+Dear {$a->firstname} {$a->lastname},
+
+The access password to the quiz {$a->quizname} in
+course {$a->coursename} has changed.
+
+the code is now {$a->quizpassword} until next change notification.
+';
+$string['error_emptyquizid'] = 'This block has not yet been configured.';
+$string['error_emptyquizrecord'] = 'This quiz does not exist';
+$string['keychange'] = 'Test password change';
+$string['pluginname'] = 'Quiz Dynamic Key';
+$string['privacy:metadata'] = 'The Quiz Dyn Key block does not directly store any personal data about any user.';
+$string['quiz_dyn_key:addinstance'] = 'Add a new Quiz Dynamic Key block';
+$string['quiz_dyn_key:changecode'] = 'Can change interactively the current code';
+$string['quiz_dyn_key:getcode'] = 'Can see the current code';
+$string['quizcurrentcode'] = 'Current for quiz:<br/><b>{$a->quizname}</b><br/><div class="quiz-code">{$a->password}</div>';
+$string['regeneratenow'] = 'Change code now!';
