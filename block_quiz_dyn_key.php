@@ -110,7 +110,7 @@ class block_quiz_dyn_key extends block_base {
             return $this->content;
         }
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
         $this->content->text = '';
         $this->content->footer = '';
 
@@ -174,7 +174,6 @@ class block_quiz_dyn_key extends block_base {
 
         if ($allquizdynkeys = $DB->get_records('block_instances', ['blockname' => 'quiz_dyn_key'])) {
             foreach ($allquizdynkeys as $qdk) {
-
                 $instance = block_instance('quiz_dyn_key', $qdk);
 
                 if (empty($instance->config->quizid)) {

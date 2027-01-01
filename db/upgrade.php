@@ -38,4 +38,3 @@ function xmldb_block_quiz_dyn_key_upgrade($oldversion = 0) {
 
     return $result;
 }
-

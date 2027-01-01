@@ -31,7 +31,6 @@ namespace block_quiz_dyn_key;
  * Compat class.
  */
 class compat {
-
     /**
      * User fields.
      * @param mixed $prefix
